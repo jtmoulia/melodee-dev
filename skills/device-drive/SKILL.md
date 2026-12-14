@@ -39,10 +39,21 @@ assumption was wrong; never gate device-test plans on it again.
 - `top-middle` → PLAY; `sample` → back to Stage.
 - Paged cards: `Program ... N/M` arrows top-right; `k1=` toggles the focused card.
 
-## Notices
+## Browser
 
-Banners live ~1500ms (`overlays.cpp`). Catch them with burst loops:
-press, `sleep 1.2`, screenshot immediately, repeat. They prove on-device state.
+- `wheel+N` / `wheel-N` scroll; `wheel-push` enters folders AND loads files
+  (it stays in the browser — cancel out to see the load land). JUMP shows position.
+- The cursor persists between visits — recount every time, never assume Starred.
+- PREVIEW defaults on and auditions through the speakers; `top-middle`
+  toggles it. Kill it before navigating.
+
+## Trust but verify
+
+- Notices live 1500ms — press, sleep ~1, screenshot immediately.
+- After `install-sd` + `start`, confirm the new binary is really running
+  (small `frames=` plus a behavior/banner fingerprint) before trusting a test.
+- A full device reboot (logo) under heavy host load is USB power sag, not a
+  code crash — userspace can't reboot the box. Retest with the host idle.
 
 ## Gotchas
 
